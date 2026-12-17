@@ -73,7 +73,7 @@ public final class Catalog {
         put(Group.OPTIONAL, "com.android.email", "电子邮件", "自带邮件客户端");
         put(Group.OPTIONAL, "com.xiaomi.gamecenter", "游戏中心", "自带游戏商店");
         put(Group.OPTIONAL, "com.xiaomi.gamecenter.sdk.service", "游戏服务", "游戏加速 SDK");
-        put(Group.OPTIONAL, "com.migameservice", "游戏高能时刻", "游戏录制 / 弹幕");
+        put(Group.OPTIONAL, "com.xiaomi.migameservice", "游戏高能时刻", "游戏录制 / 弹幕");
         put(Group.OPTIONAL, "com.xiaomi.macro", "自动连招", "游戏自动连招");
         put(Group.OPTIONAL, "com.xiaomi.barrage", "弹幕通知", "游戏弹幕通知");
         put(Group.OPTIONAL, "com.miui.contentextension", "传送门", "长按识屏组件");
