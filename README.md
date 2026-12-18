@@ -10,10 +10,22 @@
 - **双权限通道**：优先使用 Shizuku（无需 Root），未安装 Shizuku 时回退到 Root。
 - **分组清单**：
   - *推荐*：系统广告、MSA 广告服务、使用统计上报、内容中心/看点、画报、桌面搜索框、快应用框架、黄页等。
-  - *可选*：浏览器、视频、音乐、云盘、游戏中心、钱包/支付、互联协同、传送门等个人取舍类组件。
+  - *可选*：浏览器、视频、音乐、云盘、游戏中心、传送门、用户反馈等个人取舍类组件。
 - **过滤视图**：全部 / 推荐 / 可选 / 已卸载。
 - **卸载 / 恢复**：批量执行 `pm uninstall --user 0 <pkg>` 与 `cmd package install-existing <pkg>`。
 - **安全边界**：桌面、系统界面、小米账户、云服务、查找设备、手机管家等核心组件**不进入可操作清单**，避免误删导致卡米。
+
+## 明确不动的组件
+
+以下功能属于日常高频使用，**不会被列出、也无法在本工具内卸载**（见 `Catalog.PROTECTED`）：
+
+| 分类 | 包名 |
+| --- | --- |
+| 互联协同 | `com.xiaomi.mirror`、`com.xiaomi.mi_connect_service`、`com.milink.service`、`com.miui.mishare.connectivity` |
+| 人车家 | `com.miui.carlink`、`com.xiaomi.mis`、`com.xiaomi.digitalkey` |
+| NFC / 钱包 / 支付 | `com.mipay.wallet`、`com.miui.tsmclient`、`com.miui.nextpay`、`org.mipay.android.manager`、`com.xiaomi.payment` |
+
+也就是说，卸载广告后门禁卡、公交卡、小米互传、多屏协同、CarWith 等都能正常继续用。
 
 ## 工作原理
 
