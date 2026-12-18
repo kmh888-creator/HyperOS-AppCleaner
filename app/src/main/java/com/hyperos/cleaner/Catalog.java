@@ -12,6 +12,7 @@ import java.util.Map;
  * - 包名随 HyperOS / MIUI 版本、机型（国行/国际版）不同而有差异，缺失的包会被自动跳过。
  * - 核心系统组件（桌面、系统界面、小米账户、云服务、查找设备等）不进入可操作清单，
  *   避免误删导致卡米。
+ * - 互联协同、NFC / 钱包 / 支付类组件一律不动（见 PROTECTED）。
  */
 public final class Catalog {
 
@@ -77,18 +78,31 @@ public final class Catalog {
         put(Group.OPTIONAL, "com.xiaomi.macro", "自动连招", "游戏自动连招");
         put(Group.OPTIONAL, "com.xiaomi.barrage", "弹幕通知", "游戏弹幕通知");
         put(Group.OPTIONAL, "com.miui.contentextension", "传送门", "长按识屏组件");
-        put(Group.OPTIONAL, "com.mipay.wallet", "小米钱包", "NFC / 公交卡 / 门禁卡");
-        put(Group.OPTIONAL, "com.miui.nextpay", "小米支付", "支付组件");
-        put(Group.OPTIONAL, "org.mipay.android.manager", "米币服务", "支付后台服务");
-        put(Group.OPTIONAL, "com.xiaomi.payment", "米币支付", "米币充值与支付");
-        put(Group.OPTIONAL, "com.miui.tsmclient", "小米智能卡", "NFC 卡模拟");
-        put(Group.OPTIONAL, "com.xiaomi.mirror", "跨屏协同(MIUI+)", "多屏协同服务");
-        put(Group.OPTIONAL, "com.xiaomi.mi_connect_service", "小米互联通信", "设备互联后台");
-        put(Group.OPTIONAL, "com.milink.service", "互联互通服务", "妙享中心 / 跨设备");
-        put(Group.OPTIONAL, "com.miui.mishare.connectivity", "小米互传", "文件互传");
         put(Group.OPTIONAL, "com.sohu.inputmethod.sogou.xiaomi", "搜狗输入法(定制版)", "自带定制输入法");
         put(Group.OPTIONAL, "com.xiaomi.joyose", "Joyose 云控", "温控 / 性能云控，移除后发热可能增加");
     }
+
+    /**
+     * 明确「不动」的组件：互联协同、NFC / 钱包 / 支付、人车家等。
+     * 这些是日常高频功能，误删会直接丢功能（门禁卡、公交卡、跨设备互传、多屏协同），
+     * 因此不进入任何可卸载清单，仅在此记录以便审阅。
+     */
+    public static final String[] PROTECTED = {
+            // 互联协同
+            "com.xiaomi.mirror",                 // 跨屏协同 / MIUI+
+            "com.xiaomi.mi_connect_service",     // 小米互联通信
+            "com.milink.service",                // 妙享中心 / 互联互通
+            "com.miui.mishare.connectivity",     // 小米互传
+            "com.miui.carlink",                  // CarWith
+            "com.xiaomi.mis",                    // 小米汽车互联
+            "com.xiaomi.digitalkey",             // 数字钥匙
+            // NFC / 钱包 / 支付
+            "com.mipay.wallet",                  // 小米钱包（门禁卡 / 公交卡）
+            "com.miui.tsmclient",                // 小米智能卡（eSE / NFC 卡模拟）
+            "com.miui.nextpay",                  // 小米支付
+            "org.mipay.android.manager",         // 米币服务
+            "com.xiaomi.payment",                // 米币支付
+    };
 
     public static Entry get(String pkg) {
         return BY_PKG.get(pkg);
